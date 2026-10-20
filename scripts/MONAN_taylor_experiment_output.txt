@@ -183,10 +183,10 @@ make[3]: Entering directory '/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_
 ( cd esmf_time_f90; make FC="ftn" FFLAGS="-O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp" CPP="cpp -P -traditional" CPPFLAGS="-D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -DHIDE_MPI" GEN_F90=false )
 ( cd ezxml; make OBJFILE="ezxml.o" )
 make -C SMIOL
-make[4]: Entering directory '/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/esmf_time_f90'
-rm -f ESMF_BaseMod.o ESMF_BaseMod.mod
 make[4]: Entering directory '/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL'
 cc -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -DSMIOL_PNETCDF -O3 -std=gnu90 -qopenmp -DSINGLE_PRECISION -c smiol.c
+make[4]: Entering directory '/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/esmf_time_f90'
+rm -f ESMF_BaseMod.o ESMF_BaseMod.mod
 cc -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -DSMIOL_PNETCDF -O3 -std=gnu90 -qopenmp -DSINGLE_PRECISION -c smiol_utils.c
 make[4]: Entering directory '/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/ezxml'
 cc -O3 -std=gnu90 -qopenmp -DSINGLE_PRECISION -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -c ezxml.c -o ezxml.o
@@ -301,13 +301,13 @@ make[3]: Entering directory '/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_
 make[4]: Entering directory '/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/tools'
 *** Building MPAS tools from source ***
 (cd registry; make CPPFLAGS="-D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT" CC="cc" CFLAGS="-O3 -std=gnu90 -qopenmp -DSINGLE_PRECISION")
+rm -f mpas_kind_types.o mpas_kind_types.mod
 make[5]: Entering directory '/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/tools/registry'
 (cd ../../external/ezxml; make CFLAGS="-O3 -std=gnu90 -qopenmp -DSINGLE_PRECISION " OBJFILE="ezxml_tools.o")
-rm -f mpas_kind_types.o mpas_kind_types.mod
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_kind_types.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I../external/esmf_time_f90
+rm -f mpas_c_interfacing.o mpas_c_interfacing.mod
 make[6]: Entering directory '/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/ezxml'
 cc -O3 -std=gnu90 -qopenmp -DSINGLE_PRECISION  -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -c ezxml.c -o ezxml_tools.o
-rm -f mpas_c_interfacing.o mpas_c_interfacing.mod
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_c_interfacing.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I../external/esmf_time_f90
 rm -f mpas_string_utils.o mpas_string_utils.mod
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_string_utils.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I../external/esmf_time_f90
@@ -325,10 +325,10 @@ cc -O3 -std=gnu90 -qopenmp -DSINGLE_PRECISION -D_MPI -DUNDERSCORE -DCORE_ATMOSPH
 rm -f mpas_constants.o mpas_constants.mod
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_constants.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I../external/esmf_time_f90
 rm -f mpas_io_units.o mpas_io_units.mod
-rm -f mpas_threading.o mpas_threading.mod
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_io_units.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I../external/esmf_time_f90
-ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_threading.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I../external/esmf_time_f90
+rm -f mpas_threading.o mpas_threading.mod
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
+ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_threading.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I../external/esmf_time_f90
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 rm -f mpas_derived_types.o mpas_derived_types.mod
@@ -378,9 +378,9 @@ rm -f mpas_sort.o mpas_sort.mod
 rm -f mpas_stream_inquiry.o mpas_stream_inquiry.mod
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_sort.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I../external/esmf_time_f90
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_stream_inquiry.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I../external/esmf_time_f90
+ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
+ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 5 warnings generated.
-ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
-ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 cc -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -O3 -std=gnu90 -qopenmp -DSINGLE_PRECISION ../../external/ezxml/ezxml_tools.o -I../../external/ezxml -o parse parse.o dictionary.o gen_inc.o fortprintf.o utility.o
 make[6]: Leaving directory '/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/tools/registry'
 make[5]: Leaving directory '/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/tools/registry'
@@ -536,17 +536,17 @@ ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=cor
 make[4]: Entering directory '/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/core_atmosphere/physics'
 ./checkout_data_files.sh
 rm -f ccpp_kinds.o ccpp_kinds.mod
-*** No compatible version of WRF physics tables found; attempting to download compatible tables ***
 rm -f mpas_atmphys_constants.o mpas_atmphys_constants.mod
+*** No compatible version of WRF physics tables found; attempting to download compatible tables ***
+ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas  -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c ccpp_kinds.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I./physics_mmm -I./physics_wrf -I./physics_monan -I.. -I../../framework -I../../external/esmf_time_f90
+ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas  -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_atmphys_constants.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I./physics_mmm -I./physics_wrf -I./physics_monan -I.. -I../../framework -I../../external/esmf_time_f90
 rm -f mpas_atmphys_date_time.o mpas_atmphys_date_time.mod
 /usr/bin/git
-ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas  -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c ccpp_kinds.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I./physics_mmm -I./physics_wrf -I./physics_monan -I.. -I../../framework -I../../external/esmf_time_f90
 *** Trying git to obtain WRF physics tables ***
-ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas  -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_atmphys_constants.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I./physics_mmm -I./physics_wrf -I./physics_monan -I.. -I../../framework -I../../external/esmf_time_f90
-ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas  -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_atmphys_date_time.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I./physics_mmm -I./physics_wrf -I./physics_monan -I.. -I../../framework -I../../external/esmf_time_f90
 rm -f mpas_atmphys_functions.o mpas_atmphys_functions.mod
-Cloning into 'MPAS-Data'...
+ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas  -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_atmphys_date_time.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I./physics_mmm -I./physics_wrf -I./physics_monan -I.. -I../../framework -I../../external/esmf_time_f90
 rm -f mpas_atmphys_utilities.o mpas_atmphys_utilities.mod
+Cloning into 'MPAS-Data'...
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas  -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_atmphys_functions.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I./physics_mmm -I./physics_wrf -I./physics_monan -I.. -I../../framework -I../../external/esmf_time_f90
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas  -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_atmphys_utilities.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I./physics_mmm -I./physics_wrf -I./physics_monan -I.. -I../../framework -I../../external/esmf_time_f90
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
@@ -558,41 +558,49 @@ ar -ru libphys.a ccpp_kinds.o mpas_atmphys_constants.o mpas_atmphys_date_time.o 
 ar: creating libphys.a
 (cd physics_mmm; make all)
 (cd physics_monan; make all COREDEF="-Dmpas")
-make[5]: Entering directory '/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/core_atmosphere/physics/physics_monan'
-echo "****** compiling physics_monan ******"
 make[5]: Entering directory '/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/core_atmosphere/physics/physics_mmm'
 echo "****** compiling physics_mmm ******"
-ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c modVector.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../physics_mmm -I../../../framework -I../../../external/esmf_time_f90
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT  -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c bl_gwdo.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../../../framework -I../../../external/esmf_time_f90
-ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c modConstants.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../physics_mmm -I../../../framework -I../../../external/esmf_time_f90
-****** compiling physics_monan ******
+make[5]: Entering directory '/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/core_atmosphere/physics/physics_monan'
+echo "****** compiling physics_monan ******"
+ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c modVector.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../physics_mmm -I../../../framework -I../../../external/esmf_time_f90
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT  -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mynn_shared.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../../../framework -I../../../external/esmf_time_f90
 ****** compiling physics_mmm ******
-ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c modGate.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../physics_mmm -I../../../framework -I../../../external/esmf_time_f90
+ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c modConstants.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../physics_mmm -I../../../framework -I../../../external/esmf_time_f90
+****** compiling physics_monan ******
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT  -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c bl_taylor_kzz.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../../../framework -I../../../external/esmf_time_f90
-ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c modHenrysLawCts.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../physics_mmm -I../../../framework -I../../../external/esmf_time_f90
-ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
-ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
-ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
-ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
-ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
-ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
-ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
+ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c modGate.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../physics_mmm -I../../../framework -I../../../external/esmf_time_f90
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT  -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c bl_taylor.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../../../framework -I../../../external/esmf_time_f90
-ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c module_mp_cldfra_cb.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../physics_mmm -I../../../framework -I../../../external/esmf_time_f90
-ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c module_bl_mixingscalars.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../physics_mmm -I../../../framework -I../../../external/esmf_time_f90
-bl_taylor_kzz.F(437): warning #6843: A dummy argument with an explicit INTENT(OUT) declaration is not given an explicit value.   [GAMMA]
-    subroutine counter_gradient(gamma, zovrh, wstar, hpbl)
---------------------------------^
+ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
+ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
+ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
+ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
+ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
+ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT  -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c bl_ysu.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../../../framework -I../../../external/esmf_time_f90
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT  -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c cu_ntiedtke.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../../../framework -I../../../external/esmf_time_f90
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
+ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c modHenrysLawCts.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../physics_mmm -I../../../framework -I../../../external/esmf_time_f90
+ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
+ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT  -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mp_radar.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../../../framework -I../../../external/esmf_time_f90
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
+ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c module_mp_cldfra_cb.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../physics_mmm -I../../../framework -I../../../external/esmf_time_f90
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
+ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT  -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c module_libmassv.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../../../framework -I../../../external/esmf_time_f90
+ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
+ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c module_bl_mixingscalars.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../physics_mmm -I../../../framework -I../../../external/esmf_time_f90
+ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
+ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT  -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c module_sprayHFs.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../../../framework -I../../../external/esmf_time_f90
+ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
+ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT  -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c sf_sfclayrev.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../../../framework -I../../../external/esmf_time_f90
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c module_cu_gf.monan.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../physics_mmm -I../../../framework -I../../../external/esmf_time_f90
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
+ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
+ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT  -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c bl_mynn_subroutines.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../../../framework -I../../../external/esmf_time_f90
+ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
+ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT  -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mp_wsm6.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../../../framework -I../../../external/esmf_time_f90
 module_cu_gf.monan.F(10064): warning #6843: A dummy argument with an explicit INTENT(OUT) declaration is not given an explicit value.   [CAP_MAXS]
                            ,cap_max_increment,cap_max,cap_maxs,MOIST_TRIGGER)
 ------------------------------------------------------^
@@ -605,17 +613,6 @@ module_cu_gf.monan.F(4542): warning #6843: A dummy argument with an explicit INT
 module_cu_gf.monan.F(4542): warning #6843: A dummy argument with an explicit INTENT(OUT) declaration is not given an explicit value.   [SUBTEN_V]
                             ,subten_T,subten_Q,subten_U,subten_V,piexner,precip_rescaled     )
 --------------------------------------------------------^
-ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT  -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mp_radar.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../../../framework -I../../../external/esmf_time_f90
-ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
-ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT  -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c module_libmassv.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../../../framework -I../../../external/esmf_time_f90
-ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
-ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT  -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c module_sprayHFs.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../../../framework -I../../../external/esmf_time_f90
-ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
-ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT  -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c sf_sfclayrev.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../../../framework -I../../../external/esmf_time_f90
-ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
-ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT  -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c bl_mynn_subroutines.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../../../framework -I../../../external/esmf_time_f90
-ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
-ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT  -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mp_wsm6.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../../../framework -I../../../external/esmf_time_f90
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT  -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c sf_mynn.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../../../framework -I../../../external/esmf_time_f90
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
@@ -670,8 +667,8 @@ ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMP
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c module_cu_tiedtke.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../physics_mmm -I../../../framework -I../../../external/esmf_time_f90
-ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c module_cu_ntiedtke.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../physics_mmm -I../../../framework -I../../../external/esmf_time_f90
+ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c module_cu_kfeta.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../physics_mmm -I../../../framework -I../../../external/esmf_time_f90
 module_cu_gf.mpas.F(4151): warning #6843: A dummy argument with an explicit INTENT(OUT) declaration is not given an explicit value.   [PRE]
@@ -679,10 +676,10 @@ module_cu_gf.mpas.F(4151): warning #6843: A dummy argument with an explicit INTE
 -----------------------^
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c module_mp_kessler.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../physics_mmm -I../../../framework -I../../../external/esmf_time_f90
-ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c module_mp_thompson.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../physics_mmm -I../../../framework -I../../../external/esmf_time_f90
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c module_mp_thompson_cldfra3.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../physics_mmm -I../../../framework -I../../../external/esmf_time_f90
+ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c module_mp_wsm6.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../physics_mmm -I../../../framework -I../../../external/esmf_time_f90
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
@@ -707,12 +704,12 @@ ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=cor
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c module_sf_sfclayrev.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../physics_mmm -I../../../framework -I../../../external/esmf_time_f90
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c module_bl_mynn.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../physics_mmm -I../../../framework -I../../../external/esmf_time_f90
-ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c module_cam_support.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../physics_mmm -I../../../framework -I../../../external/esmf_time_f90
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
-ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c module_ra_rrtmg_lw.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../physics_mmm -I../../../framework -I../../../external/esmf_time_f90
-ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c module_sf_bep.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../physics_mmm -I../../../framework -I../../../external/esmf_time_f90
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
+ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c module_ra_rrtmg_lw.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../physics_mmm -I../../../framework -I../../../external/esmf_time_f90
+ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
+ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c module_sf_bep.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../physics_mmm -I../../../framework -I../../../external/esmf_time_f90
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c module_sf_bep_bem.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../physics_mmm -I../../../framework -I../../../external/esmf_time_f90
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
@@ -720,18 +717,18 @@ ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMP
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c module_sf_noahlsm_glacial_only.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../physics_mmm -I../../../framework -I../../../external/esmf_time_f90
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
+ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c module_sf_noah_seaice.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../physics_mmm -I../../../framework -I../../../external/esmf_time_f90
+ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 module_sf_noahlsm_glacial_only.F(38): warning #6843: A dummy argument with an explicit INTENT(OUT) declaration is not given an explicit value.   [EMBRD]
        &                   ALB, SNOALB,TBOT, Z0BRD, Z0, EMISSI, EMBRD,  &    !S
 ----------------------------------------------------------------^
-ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c module_sf_noah_seaice.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../physics_mmm -I../../../framework -I../../../external/esmf_time_f90
-ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c module_ra_cam.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../physics_mmm -I../../../framework -I../../../external/esmf_time_f90
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c module_sf_noah_seaice_drv.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../physics_mmm -I../../../framework -I../../../external/esmf_time_f90
+ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 module_ra_cam.F(7485): warning #7532: The number of arguments is incompatible with intrinsic procedure, assume 'external'.   [GAMMA]
    gamma(w,uu,g,e) = .50_r8*w*((3._r8*g*(1._r8-w)*uu*uu + 1._r8)/(1._r8-e*e*uu*uu))
 ---^
-ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c module_ra_rrtmg_sw.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.. -I../physics_mmm -I../../../framework -I../../../external/esmf_time_f90
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ar -ru ./../libphys.a modVector.o modConstants.o modGate.o modHenrysLawCts.o module_cu_gf.monan.o module_mp_cldfra_cb.o module_bl_mixingscalars.o 
@@ -756,9 +753,9 @@ ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMP
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas  -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_atmphys_rrtmg_lwinit.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I./physics_mmm -I./physics_wrf -I./physics_monan -I.. -I../../framework -I../../external/esmf_time_f90
 rm -f mpas_atmphys_lsm_shared.o mpas_atmphys_lsm_shared.mod
 rm -f mpas_atmphys_init_microphysics.o mpas_atmphys_init_microphysics.mod
+ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
+ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas  -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_atmphys_lsm_shared.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I./physics_mmm -I./physics_wrf -I./physics_monan -I.. -I../../framework -I../../external/esmf_time_f90
-ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
-ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas  -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_atmphys_init_microphysics.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I./physics_mmm -I./physics_wrf -I./physics_monan -I.. -I../../framework -I../../external/esmf_time_f90
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
@@ -782,7 +779,6 @@ ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMP
 rm -f mpas_atmphys_driver_convection.o mpas_atmphys_driver_convection.mod
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas  -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_atmphys_driver_convection.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I./physics_mmm -I./physics_wrf -I./physics_monan -I.. -I../../framework -I../../external/esmf_time_f90
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
-ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 rm -f mpas_atmphys_driver_gwdo.o mpas_atmphys_driver_gwdo.mod
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas  -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_atmphys_driver_gwdo.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I./physics_mmm -I./physics_wrf -I./physics_monan -I.. -I../../framework -I../../external/esmf_time_f90
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
@@ -793,11 +789,12 @@ rm -f mpas_atmphys_driver_pbl.o mpas_atmphys_driver_pbl.mod
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas  -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_atmphys_driver_pbl.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I./physics_mmm -I./physics_wrf -I./physics_monan -I.. -I../../framework -I../../external/esmf_time_f90
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
-rm -f mpas_atmphys_update_surface.o mpas_atmphys_update_surface.mod
-rm -f mpas_atmphys_driver_seaice.o mpas_atmphys_driver_seaice.mod
-ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas  -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_atmphys_update_surface.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I./physics_mmm -I./physics_wrf -I./physics_monan -I.. -I../../framework -I../../external/esmf_time_f90
-ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas  -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_atmphys_driver_seaice.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I./physics_mmm -I./physics_wrf -I./physics_monan -I.. -I../../framework -I../../external/esmf_time_f90
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
+rm -f mpas_atmphys_update_surface.o mpas_atmphys_update_surface.mod
+ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas  -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_atmphys_update_surface.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I./physics_mmm -I./physics_wrf -I./physics_monan -I.. -I../../framework -I../../external/esmf_time_f90
+ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
+rm -f mpas_atmphys_driver_seaice.o mpas_atmphys_driver_seaice.mod
+ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas  -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_atmphys_driver_seaice.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I./physics_mmm -I./physics_wrf -I./physics_monan -I.. -I../../framework -I../../external/esmf_time_f90
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 rm -f mpas_atmphys_driver_sfclayer.o mpas_atmphys_driver_sfclayer.mod
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -Dmpas  -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_atmphys_driver_sfclayer.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I./physics_mmm -I./physics_wrf -I./physics_monan -I.. -I../../framework -I../../external/esmf_time_f90
@@ -884,8 +881,8 @@ ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=cor
 rm -f mpas_cloud_diagnostics.o mpas_cloud_diagnostics.mod
 rm -f mpas_convective_diagnostics.o mpas_convective_diagnostics.mod
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -DDO_PHYSICS -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_cloud_diagnostics.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I../../framework -I../../operators -I../dynamics -I../physics -I../physics/physics_wrf -I../../external/esmf_time_f90
-ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -DDO_PHYSICS -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_convective_diagnostics.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I../../framework -I../../operators -I../dynamics -I../physics -I../physics/physics_wrf -I../../external/esmf_time_f90
 rm -f mpas_pv_diagnostics.o mpas_pv_diagnostics.mod
+ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -DDO_PHYSICS -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_convective_diagnostics.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I../../framework -I../../operators -I../dynamics -I../physics -I../physics/physics_wrf -I../../external/esmf_time_f90
 ftn -D_MPI -DUNDERSCORE -DCORE_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=atmosphere -DMPAS_EXE_NAME=atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -DDO_PHYSICS -O3 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_pv_diagnostics.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I../../framework -I../../operators -I../dynamics -I../physics -I../physics/physics_wrf -I../../external/esmf_time_f90
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
@@ -1173,11 +1170,11 @@ make[3]: Entering directory '/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_
 make -C SMIOL
 make[4]: Entering directory '/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL'
 cc -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -DSMIOL_PNETCDF -O2 -std=gnu90 -qopenmp -DSINGLE_PRECISION -c smiol.c
+make[4]: Entering directory '/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/esmf_time_f90'
+rm -f ESMF_BaseMod.o ESMF_BaseMod.mod
 cc -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -DSMIOL_PNETCDF -O2 -std=gnu90 -qopenmp -DSINGLE_PRECISION -c smiol_utils.c
 make[4]: Entering directory '/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/ezxml'
 cc -O2 -std=gnu90 -qopenmp -DSINGLE_PRECISION -D_MPI -DUNDERSCORE -DCORE_INIT_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=init_atmosphere -DMPAS_EXE_NAME=init_atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -c ezxml.c -o ezxml.o
-make[4]: Entering directory '/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/esmf_time_f90'
-rm -f ESMF_BaseMod.o ESMF_BaseMod.mod
 ftn -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -DSMIOL_PNETCDF -O2 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c smiolf.F90
 rm -f ESMF_FractionMod.o ESMF_FractionMod.mod
 ftn -D_MPI -DUNDERSCORE -DCORE_INIT_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=init_atmosphere -DMPAS_EXE_NAME=init_atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -DHIDE_MPI -O2 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c ESMF_BaseMod.F90 -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.
@@ -1233,9 +1230,9 @@ ftn -D_MPI -DUNDERSCORE -DCORE_INIT_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=init_atmos
 ftn -D_MPI -DUNDERSCORE -DCORE_INIT_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=init_atmosphere -DMPAS_EXE_NAME=init_atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -DHIDE_MPI -O2 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c MeatMod.F90 -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
+ar -cr libsmiol.a smiol.o smiol_utils.o
 rm -f ESMF_CalendarMod.o ESMF_CalendarMod.mod
 ftn -D_MPI -DUNDERSCORE -DCORE_INIT_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=init_atmosphere -DMPAS_EXE_NAME=init_atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -DHIDE_MPI -O2 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c ESMF_CalendarMod.F90 -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I.
-ar -cr libsmiol.a smiol.o smiol_utils.o
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 1 warning generated.
 make[4]: Leaving directory '/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/ezxml'
@@ -1292,10 +1289,10 @@ make[4]: Entering directory '/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_
 make[5]: Entering directory '/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/tools/registry'
 (cd ../../external/ezxml; make CFLAGS="-O2 -std=gnu90 -qopenmp -DSINGLE_PRECISION " OBJFILE="ezxml_tools.o")
 rm -f mpas_kind_types.o mpas_kind_types.mod
-make[6]: Entering directory '/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/ezxml'
-cc -O2 -std=gnu90 -qopenmp -DSINGLE_PRECISION  -D_MPI -DUNDERSCORE -DCORE_INIT_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=init_atmosphere -DMPAS_EXE_NAME=init_atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -c ezxml.c -o ezxml_tools.o
 ftn -D_MPI -DUNDERSCORE -DCORE_INIT_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=init_atmosphere -DMPAS_EXE_NAME=init_atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -O2 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_kind_types.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I../external/esmf_time_f90
 rm -f mpas_c_interfacing.o mpas_c_interfacing.mod
+make[6]: Entering directory '/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/ezxml'
+cc -O2 -std=gnu90 -qopenmp -DSINGLE_PRECISION  -D_MPI -DUNDERSCORE -DCORE_INIT_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=init_atmosphere -DMPAS_EXE_NAME=init_atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -c ezxml.c -o ezxml_tools.o
 ftn -D_MPI -DUNDERSCORE -DCORE_INIT_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=init_atmosphere -DMPAS_EXE_NAME=init_atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -O2 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_c_interfacing.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I../external/esmf_time_f90
 rm -f mpas_string_utils.o mpas_string_utils.mod
 cc -O2 -std=gnu90 -qopenmp -DSINGLE_PRECISION -D_MPI -DUNDERSCORE -DCORE_INIT_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=init_atmosphere -DMPAS_EXE_NAME=init_atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I../external/ezxml -c regex_matching.c
@@ -1360,10 +1357,10 @@ gen_inc.c:2436:70: warning: expression result unused [-Wunused-value]
  2436 |                                         for(old_child = ezxml_child(childStream2, "stream"); old_child; old_child){
       |                                                                                                         ^~~~~~~~~
 rm -f mpas_field_routines.o mpas_field_routines.mod
-rm -f mpas_sort.o mpas_sort.mod
 ftn -D_MPI -DUNDERSCORE -DCORE_INIT_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=init_atmosphere -DMPAS_EXE_NAME=init_atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -O2 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_field_routines.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I../external/esmf_time_f90
-ftn -D_MPI -DUNDERSCORE -DCORE_INIT_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=init_atmosphere -DMPAS_EXE_NAME=init_atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -O2 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_sort.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I../external/esmf_time_f90
+rm -f mpas_sort.o mpas_sort.mod
 rm -f mpas_stream_inquiry.o mpas_stream_inquiry.mod
+ftn -D_MPI -DUNDERSCORE -DCORE_INIT_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=init_atmosphere -DMPAS_EXE_NAME=init_atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -O2 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_sort.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I../external/esmf_time_f90
 ftn -D_MPI -DUNDERSCORE -DCORE_INIT_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=init_atmosphere -DMPAS_EXE_NAME=init_atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -O2 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_stream_inquiry.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I../external/esmf_time_f90
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
@@ -1442,8 +1439,8 @@ ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=cor
 rm -f mpas_framework.o mpas_framework.mod
 rm -f mpas_decomp.o mpas_decomp.mod
 ftn -D_MPI -DUNDERSCORE -DCORE_INIT_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=init_atmosphere -DMPAS_EXE_NAME=init_atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -O2 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_framework.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I../external/esmf_time_f90
-ftn -D_MPI -DUNDERSCORE -DCORE_INIT_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=init_atmosphere -DMPAS_EXE_NAME=init_atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -O2 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_decomp.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I../external/esmf_time_f90
 rm -f mpas_forcing.o mpas_forcing.mod
+ftn -D_MPI -DUNDERSCORE -DCORE_INIT_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=init_atmosphere -DMPAS_EXE_NAME=init_atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -O2 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_decomp.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I../external/esmf_time_f90
 ftn -D_MPI -DUNDERSCORE -DCORE_INIT_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=init_atmosphere -DMPAS_EXE_NAME=init_atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -O2 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_forcing.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I../external/esmf_time_f90
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
@@ -1472,8 +1469,8 @@ ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=cor
 rm -f mpas_tensor_operations.o mpas_tensor_operations.mod
 rm -f mpas_rbf_interpolation.o mpas_rbf_interpolation.mod
 ftn -D_MPI -DUNDERSCORE -DCORE_INIT_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=init_atmosphere -DMPAS_EXE_NAME=init_atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -O2 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_tensor_operations.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I../framework -I../external/esmf_time_f90
-ftn -D_MPI -DUNDERSCORE -DCORE_INIT_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=init_atmosphere -DMPAS_EXE_NAME=init_atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -O2 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_rbf_interpolation.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I../framework -I../external/esmf_time_f90
 rm -f mpas_geometry_utils.o mpas_geometry_utils.mod
+ftn -D_MPI -DUNDERSCORE -DCORE_INIT_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=init_atmosphere -DMPAS_EXE_NAME=init_atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -O2 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_rbf_interpolation.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I../framework -I../external/esmf_time_f90
 ftn -D_MPI -DUNDERSCORE -DCORE_INIT_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=init_atmosphere -DMPAS_EXE_NAME=init_atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -O2 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_geometry_utils.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I../framework -I../external/esmf_time_f90
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
@@ -1524,8 +1521,8 @@ rm -f mpas_atmphys_utilities.o mpas_atmphys_utilities.mod
 ftn -D_MPI -DUNDERSCORE -DCORE_INIT_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=init_atmosphere -DMPAS_EXE_NAME=init_atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -O2 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_init_atm_bitarray.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I./inc -I../framework -I../operators  -I../external/esmf_time_f90
 ftn -D_MPI -DUNDERSCORE -DCORE_INIT_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=init_atmosphere -DMPAS_EXE_NAME=init_atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -O2 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_atmphys_utilities.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I./inc -I../framework -I../operators  -I../external/esmf_time_f90
 rm -f mpas_stack.o mpas_stack.mod
-ftn -D_MPI -DUNDERSCORE -DCORE_INIT_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=init_atmosphere -DMPAS_EXE_NAME=init_atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -O2 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_stack.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I./inc -I../framework -I../operators  -I../external/esmf_time_f90
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
+ftn -D_MPI -DUNDERSCORE -DCORE_INIT_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=init_atmosphere -DMPAS_EXE_NAME=init_atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -O2 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_stack.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I./inc -I../framework -I../operators  -I../external/esmf_time_f90
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
@@ -1535,13 +1532,13 @@ ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=cor
 rm -f mpas_kd_tree.o mpas_kd_tree.mod
 ftn -D_MPI -DUNDERSCORE -DCORE_INIT_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=init_atmosphere -DMPAS_EXE_NAME=init_atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -O2 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_kd_tree.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I./inc -I../framework -I../operators  -I../external/esmf_time_f90
 rm -f mpas_parse_geoindex.o mpas_parse_geoindex.mod
-rm -f mpas_init_atm_gwd.o mpas_init_atm_gwd.mod
-ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ftn -D_MPI -DUNDERSCORE -DCORE_INIT_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=init_atmosphere -DMPAS_EXE_NAME=init_atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -O2 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_parse_geoindex.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I./inc -I../framework -I../operators  -I../external/esmf_time_f90
+ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
+rm -f mpas_init_atm_gwd.o mpas_init_atm_gwd.mod
 ftn -D_MPI -DUNDERSCORE -DCORE_INIT_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=init_atmosphere -DMPAS_EXE_NAME=init_atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -O2 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_init_atm_gwd.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I./inc -I../framework -I../operators  -I../external/esmf_time_f90
 rm -f mpas_init_atm_vinterp.o mpas_init_atm_vinterp.mod
-ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ftn -D_MPI -DUNDERSCORE -DCORE_INIT_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=init_atmosphere -DMPAS_EXE_NAME=init_atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -O2 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_init_atm_vinterp.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I./inc -I../framework -I../operators  -I../external/esmf_time_f90
+ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 rm -f mpas_atmphys_constants.o mpas_atmphys_constants.mod
@@ -1549,11 +1546,11 @@ ftn -D_MPI -DUNDERSCORE -DCORE_INIT_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=init_atmos
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 rm -f mpas_atmphys_functions.o mpas_atmphys_functions.mod
 ftn -D_MPI -DUNDERSCORE -DCORE_INIT_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=init_atmosphere -DMPAS_EXE_NAME=init_atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -O2 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_atmphys_functions.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I./inc -I../framework -I../operators  -I../external/esmf_time_f90
+ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 rm -f mpas_atmphys_date_time.o mpas_atmphys_date_time.mod
 ftn -D_MPI -DUNDERSCORE -DCORE_INIT_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=init_atmosphere -DMPAS_EXE_NAME=init_atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -O2 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_atmphys_date_time.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I./inc -I../framework -I../operators  -I../external/esmf_time_f90
 rm -f mpas_init_atm_hinterp.o mpas_init_atm_hinterp.mod
 ftn -D_MPI -DUNDERSCORE -DCORE_INIT_ATMOSPHERE -DMPAS_NAMELIST_SUFFIX=init_atmosphere -DMPAS_EXE_NAME=init_atmosphere_model -DMPAS_OPENMP -DSINGLE_PRECISION -DMPAS_NATIVE_TIMERS -DMPAS_GIT_VERSION=unknown -DMPAS_BUILD_TARGET= -DMPAS_SMIOL_SUPPORT -O2 -convert big_endian -FR -march=core-avx2 -mtune=core-avx2 -qopenmp -c mpas_init_atm_hinterp.F -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I/p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/sources/MONAN-Model_1.4.3-rc/src/external/SMIOL -I/opt/cray/pe/netcdf/4.9.0.15/INTEL/2023.2/include -I/opt/cray/pe/parallel-netcdf/1.12.3.15/INTEL/2023.2/include -I./inc -I../framework -I../operators  -I../external/esmf_time_f90
-ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 ifx: command line warning #10121: overriding '-march=core-avx2' with '-march=core-avx2'
 rm -f mpas_geotile_manager.o mpas_geotile_manager.mod
@@ -1741,17 +1738,17 @@ Compilation completed. Proceeding to run the model...
 _/\__/\__/\__/\__/\__/\__/\__/\__/\__/\__/\__/\__/\__/\__/\__/\__/\_
 
 ********************************
-Scenario: outback
-Event date: 2025120500
-Initial condition: 2025120300
+Scenario: GoAmazon_january_07_11
+Event date: 2015010700
+Initial condition: 2015010500
 ********************************
 
 
 ~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
-2025110500
+2015091800
 Removing previous data output...
 Previous data output removed. Back to scripts directory.
-Previous data output cleared. Starting scenario: outback
+Previous data output cleared. Starting scenario: GoAmazon_january_07_11
 ~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
 
 
@@ -1778,7 +1775,7 @@ Currently Loaded Modulefiles:
 
 [1;32m==>[0m Scripts_CD-CT last commit: 
 
-commit d876d0453fe01e13676b10c492bc7ba27b9ff5d7
+commit 1ba375a081cd84dbca25dc863b27e336da7f80e3
 [1;32m==>[0m File x1.655362.static.nc already exist in /p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/datain/fixed.
 
 [1;32m==>[0m Running Degrib:
@@ -1809,301 +1806,11 @@ Currently Loaded Modulefiles:
 
 [1;32m==>[0m qsub degrib.bash...
 
-277683.pbs-ha
+546970.pbs-ha
 
-real	0m26.346s
-user	0m0.263s
-sys	0m1.474s
-[1;32m==>[0m Running Init Atmosphere...
-
-
-[1;32m==>[0m Moduling environment for MONAN model...
-
-PBS detected.
-Host detected: ian
-Compiler to be used: intel
-GrADS 2.2.1.oga.1 module loaded
-Type 'grads' to start the Grid Analysis and Display System
-GrADS 2.2.1.oga.1 module loaded
-Type 'grads' to start the Grid Analysis and Display System
-Currently Loaded Modulefiles:
-  1) intel/2025.0                     11) cray-netcdf/4.9.0.15
-  2) craype/2.7.33                    12) cray-parallel-netcdf/1.12.3.15
-  3) cray-dsmml/0.3.0                 13) xpmem/0.2.119-1.3_gef379be13330
-  4) libfabric/1.22.0                 14) grads/2.2.1.oga.1
-  5) craype-network-ofi               15) cdo/2.4.2
-  6) cray-mpich/8.1.31                16) GKlib/1.0.0
-  7) cray-libsci/24.11.0              17) METIS/5.1.0
-  8) PrgEnv-intel/8.6.0               18) cray-libpals/1.6.1
-  9) craype-x86-turin                 19) cray-pals/1.6.1
- 10) cray-hdf5/1.14.3.3
-
----- Make Init Atmosphere ----
-
-[1;32m==>[0m qsub initatmos.bash...
-
-277684.pbs-ha
-
-real	0m40.035s
-user	0m0.250s
-sys	0m1.021s
-
-[1;32m==>[0m Moduling environment for MONAN model...
-
-PBS detected.
-Host detected: ian
-Compiler to be used: intel
-GrADS 2.2.1.oga.1 module loaded
-Type 'grads' to start the Grid Analysis and Display System
-Currently Loaded Modulefiles:
-  1) intel/2025.0                     11) cray-netcdf/4.9.0.15
-  2) craype/2.7.33                    12) cray-parallel-netcdf/1.12.3.15
-  3) cray-dsmml/0.3.0                 13) xpmem/0.2.119-1.3_gef379be13330
-  4) libfabric/1.22.0                 14) grads/2.2.1.oga.1
-  5) craype-network-ofi               15) cdo/2.4.2
-  6) cray-mpich/8.1.31                16) GKlib/1.0.0
-  7) cray-libsci/24.11.0              17) METIS/5.1.0
-  8) PrgEnv-intel/8.6.0               18) cray-libpals/1.6.1
-  9) craype-x86-turin                 19) cray-pals/1.6.1
- 10) cray-hdf5/1.14.3.3
-
----- Run Model ----
-
-[1;32m==>[0m Submitting MONAN atmosphere model and waiting for finish before exit... 
-
-[1;32m==>[0m Logs being generated at /p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/dataout/logs... 
-
-[1;32m==>[0m qsub model.bash...
-
-277685.pbs-ha
-
-~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
-Output directory: /p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/dataout/2025120300/Model
-Model output will be copied to: /p/projetos/monan_atm/eduardo.eras/SandBox/PBL_dev/data/experiment/MONAN_YSU/outback
-Start copying model output to experiment data directory...
-Model output copied to experiment data directory.
-~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
-
-
-********************************
-Scenario: great_plains
-Event date: 2025122500
-Initial condition: 2025122300
-********************************
-
-
-~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
-2025120300
-Removing previous data output...
-Previous data output removed. Back to scripts directory.
-Previous data output cleared. Starting scenario: great_plains
-~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
-
-
-[1;32m==>[0m Moduling environment for MONAN model...
-
-PBS detected.
-Host detected: ian
-Compiler to be used: intel
-GrADS 2.2.1.oga.1 module loaded
-Type 'grads' to start the Grid Analysis and Display System
-Currently Loaded Modulefiles:
-  1) intel/2025.0                     11) cray-netcdf/4.9.0.15
-  2) craype/2.7.33                    12) cray-parallel-netcdf/1.12.3.15
-  3) cray-dsmml/0.3.0                 13) xpmem/0.2.119-1.3_gef379be13330
-  4) libfabric/1.22.0                 14) grads/2.2.1.oga.1
-  5) craype-network-ofi               15) cdo/2.4.2
-  6) cray-mpich/8.1.31                16) GKlib/1.0.0
-  7) cray-libsci/24.11.0              17) METIS/5.1.0
-  8) PrgEnv-intel/8.6.0               18) cray-libpals/1.6.1
-  9) craype-x86-turin                 19) cray-pals/1.6.1
- 10) cray-hdf5/1.14.3.3
-
----- Pre Processing ----
-
-[1;32m==>[0m Scripts_CD-CT last commit: 
-
-commit d876d0453fe01e13676b10c492bc7ba27b9ff5d7
-[1;32m==>[0m File x1.655362.static.nc already exist in /p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/datain/fixed.
-
-[1;32m==>[0m Running Degrib:
-
-
-[1;32m==>[0m Moduling environment for MONAN model...
-
-PBS detected.
-Host detected: ian
-Compiler to be used: intel
-GrADS 2.2.1.oga.1 module loaded
-Type 'grads' to start the Grid Analysis and Display System
-GrADS 2.2.1.oga.1 module loaded
-Type 'grads' to start the Grid Analysis and Display System
-Currently Loaded Modulefiles:
-  1) intel/2025.0                     11) cray-netcdf/4.9.0.15
-  2) craype/2.7.33                    12) cray-parallel-netcdf/1.12.3.15
-  3) cray-dsmml/0.3.0                 13) xpmem/0.2.119-1.3_gef379be13330
-  4) libfabric/1.22.0                 14) grads/2.2.1.oga.1
-  5) craype-network-ofi               15) cdo/2.4.2
-  6) cray-mpich/8.1.31                16) GKlib/1.0.0
-  7) cray-libsci/24.11.0              17) METIS/5.1.0
-  8) PrgEnv-intel/8.6.0               18) cray-libpals/1.6.1
-  9) craype-x86-turin                 19) cray-pals/1.6.1
- 10) cray-hdf5/1.14.3.3
-
----- Make Degrib ----
-
-[1;32m==>[0m qsub degrib.bash...
-
-277688.pbs-ha
-
-real	0m25.563s
-user	0m0.229s
-sys	0m1.393s
-[1;32m==>[0m Running Init Atmosphere...
-
-
-[1;32m==>[0m Moduling environment for MONAN model...
-
-PBS detected.
-Host detected: ian
-Compiler to be used: intel
-GrADS 2.2.1.oga.1 module loaded
-Type 'grads' to start the Grid Analysis and Display System
-GrADS 2.2.1.oga.1 module loaded
-Type 'grads' to start the Grid Analysis and Display System
-Currently Loaded Modulefiles:
-  1) intel/2025.0                     11) cray-netcdf/4.9.0.15
-  2) craype/2.7.33                    12) cray-parallel-netcdf/1.12.3.15
-  3) cray-dsmml/0.3.0                 13) xpmem/0.2.119-1.3_gef379be13330
-  4) libfabric/1.22.0                 14) grads/2.2.1.oga.1
-  5) craype-network-ofi               15) cdo/2.4.2
-  6) cray-mpich/8.1.31                16) GKlib/1.0.0
-  7) cray-libsci/24.11.0              17) METIS/5.1.0
-  8) PrgEnv-intel/8.6.0               18) cray-libpals/1.6.1
-  9) craype-x86-turin                 19) cray-pals/1.6.1
- 10) cray-hdf5/1.14.3.3
-
----- Make Init Atmosphere ----
-
-[1;32m==>[0m qsub initatmos.bash...
-
-277689.pbs-ha
-
-real	0m39.728s
+real	0m16.244s
 user	0m0.244s
-sys	0m1.093s
-
-[1;32m==>[0m Moduling environment for MONAN model...
-
-PBS detected.
-Host detected: ian
-Compiler to be used: intel
-GrADS 2.2.1.oga.1 module loaded
-Type 'grads' to start the Grid Analysis and Display System
-Currently Loaded Modulefiles:
-  1) intel/2025.0                     11) cray-netcdf/4.9.0.15
-  2) craype/2.7.33                    12) cray-parallel-netcdf/1.12.3.15
-  3) cray-dsmml/0.3.0                 13) xpmem/0.2.119-1.3_gef379be13330
-  4) libfabric/1.22.0                 14) grads/2.2.1.oga.1
-  5) craype-network-ofi               15) cdo/2.4.2
-  6) cray-mpich/8.1.31                16) GKlib/1.0.0
-  7) cray-libsci/24.11.0              17) METIS/5.1.0
-  8) PrgEnv-intel/8.6.0               18) cray-libpals/1.6.1
-  9) craype-x86-turin                 19) cray-pals/1.6.1
- 10) cray-hdf5/1.14.3.3
-
----- Run Model ----
-
-[1;32m==>[0m Submitting MONAN atmosphere model and waiting for finish before exit... 
-
-[1;32m==>[0m Logs being generated at /p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/dataout/logs... 
-
-[1;32m==>[0m qsub model.bash...
-
-277692.pbs-ha
-
-~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
-Output directory: /p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/dataout/2025122300/Model
-Model output will be copied to: /p/projetos/monan_atm/eduardo.eras/SandBox/PBL_dev/data/experiment/MONAN_YSU/great_plains
-Start copying model output to experiment data directory...
-Model output copied to experiment data directory.
-~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
-
-
-********************************
-Scenario: oceanic
-Event date: 2025121500
-Initial condition: 2025121300
-********************************
-
-
-~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
-2025122300
-Removing previous data output...
-Previous data output removed. Back to scripts directory.
-Previous data output cleared. Starting scenario: oceanic
-~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
-
-
-[1;32m==>[0m Moduling environment for MONAN model...
-
-PBS detected.
-Host detected: ian
-Compiler to be used: intel
-GrADS 2.2.1.oga.1 module loaded
-Type 'grads' to start the Grid Analysis and Display System
-Currently Loaded Modulefiles:
-  1) intel/2025.0                     11) cray-netcdf/4.9.0.15
-  2) craype/2.7.33                    12) cray-parallel-netcdf/1.12.3.15
-  3) cray-dsmml/0.3.0                 13) xpmem/0.2.119-1.3_gef379be13330
-  4) libfabric/1.22.0                 14) grads/2.2.1.oga.1
-  5) craype-network-ofi               15) cdo/2.4.2
-  6) cray-mpich/8.1.31                16) GKlib/1.0.0
-  7) cray-libsci/24.11.0              17) METIS/5.1.0
-  8) PrgEnv-intel/8.6.0               18) cray-libpals/1.6.1
-  9) craype-x86-turin                 19) cray-pals/1.6.1
- 10) cray-hdf5/1.14.3.3
-
----- Pre Processing ----
-
-[1;32m==>[0m Scripts_CD-CT last commit: 
-
-commit d876d0453fe01e13676b10c492bc7ba27b9ff5d7
-[1;32m==>[0m File x1.655362.static.nc already exist in /p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/datain/fixed.
-
-[1;32m==>[0m Running Degrib:
-
-
-[1;32m==>[0m Moduling environment for MONAN model...
-
-PBS detected.
-Host detected: ian
-Compiler to be used: intel
-GrADS 2.2.1.oga.1 module loaded
-Type 'grads' to start the Grid Analysis and Display System
-GrADS 2.2.1.oga.1 module loaded
-Type 'grads' to start the Grid Analysis and Display System
-Currently Loaded Modulefiles:
-  1) intel/2025.0                     11) cray-netcdf/4.9.0.15
-  2) craype/2.7.33                    12) cray-parallel-netcdf/1.12.3.15
-  3) cray-dsmml/0.3.0                 13) xpmem/0.2.119-1.3_gef379be13330
-  4) libfabric/1.22.0                 14) grads/2.2.1.oga.1
-  5) craype-network-ofi               15) cdo/2.4.2
-  6) cray-mpich/8.1.31                16) GKlib/1.0.0
-  7) cray-libsci/24.11.0              17) METIS/5.1.0
-  8) PrgEnv-intel/8.6.0               18) cray-libpals/1.6.1
-  9) craype-x86-turin                 19) cray-pals/1.6.1
- 10) cray-hdf5/1.14.3.3
-
----- Make Degrib ----
-
-[1;32m==>[0m qsub degrib.bash...
-
-277704.pbs-ha
-
-real	0m25.410s
-user	0m0.239s
-sys	0m1.382s
+sys	0m0.936s
 [1;32m==>[0m Running Init Atmosphere...
 
 
@@ -2132,11 +1839,11 @@ Currently Loaded Modulefiles:
 
 [1;32m==>[0m qsub initatmos.bash...
 
-277705.pbs-ha
+546971.pbs-ha
 
-real	4m12.752s
-user	0m0.255s
-sys	0m1.108s
+real	0m38.241s
+user	0m0.245s
+sys	0m0.644s
 
 [1;32m==>[0m Moduling environment for MONAN model...
 
@@ -2165,28 +1872,28 @@ Currently Loaded Modulefiles:
 
 [1;32m==>[0m qsub model.bash...
 
-277708.pbs-ha
+546972.pbs-ha
 
 ~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
-Output directory: /p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/dataout/2025121300/Model
-Model output will be copied to: /p/projetos/monan_atm/eduardo.eras/SandBox/PBL_dev/data/experiment/MONAN_YSU/oceanic
+Output directory: /p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/dataout/2015010500/Model
+Model output will be copied to: /p/projetos/monan_atm/eduardo.eras/SandBox/PBL_dev/data/experiment/MONAN_MYNN/GoAmazon_january_07_11
 Start copying model output to experiment data directory...
 Model output copied to experiment data directory.
 ~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
 
 
 ********************************
-Scenario: winter_storm
-Event date: 2025121000
-Initial condition: 2025120800
+Scenario: GoAmazon_january_17_17
+Event date: 2015011700
+Initial condition: 2015011500
 ********************************
 
 
 ~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
-2025121300
+2015010500
 Removing previous data output...
 Previous data output removed. Back to scripts directory.
-Previous data output cleared. Starting scenario: winter_storm
+Previous data output cleared. Starting scenario: GoAmazon_january_17_17
 ~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
 
 
@@ -2213,7 +1920,7 @@ Currently Loaded Modulefiles:
 
 [1;32m==>[0m Scripts_CD-CT last commit: 
 
-commit d876d0453fe01e13676b10c492bc7ba27b9ff5d7
+commit 1ba375a081cd84dbca25dc863b27e336da7f80e3
 [1;32m==>[0m File x1.655362.static.nc already exist in /p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/datain/fixed.
 
 [1;32m==>[0m Running Degrib:
@@ -2244,156 +1951,11 @@ Currently Loaded Modulefiles:
 
 [1;32m==>[0m qsub degrib.bash...
 
-277714.pbs-ha
+547050.pbs-ha
 
-real	0m24.965s
-user	0m0.236s
-sys	0m1.402s
-[1;32m==>[0m Running Init Atmosphere...
-
-
-[1;32m==>[0m Moduling environment for MONAN model...
-
-PBS detected.
-Host detected: ian
-Compiler to be used: intel
-GrADS 2.2.1.oga.1 module loaded
-Type 'grads' to start the Grid Analysis and Display System
-GrADS 2.2.1.oga.1 module loaded
-Type 'grads' to start the Grid Analysis and Display System
-Currently Loaded Modulefiles:
-  1) intel/2025.0                     11) cray-netcdf/4.9.0.15
-  2) craype/2.7.33                    12) cray-parallel-netcdf/1.12.3.15
-  3) cray-dsmml/0.3.0                 13) xpmem/0.2.119-1.3_gef379be13330
-  4) libfabric/1.22.0                 14) grads/2.2.1.oga.1
-  5) craype-network-ofi               15) cdo/2.4.2
-  6) cray-mpich/8.1.31                16) GKlib/1.0.0
-  7) cray-libsci/24.11.0              17) METIS/5.1.0
-  8) PrgEnv-intel/8.6.0               18) cray-libpals/1.6.1
-  9) craype-x86-turin                 19) cray-pals/1.6.1
- 10) cray-hdf5/1.14.3.3
-
----- Make Init Atmosphere ----
-
-[1;32m==>[0m qsub initatmos.bash...
-
-277715.pbs-ha
-
-real	0m40.134s
-user	0m0.236s
-sys	0m1.044s
-
-[1;32m==>[0m Moduling environment for MONAN model...
-
-PBS detected.
-Host detected: ian
-Compiler to be used: intel
-GrADS 2.2.1.oga.1 module loaded
-Type 'grads' to start the Grid Analysis and Display System
-Currently Loaded Modulefiles:
-  1) intel/2025.0                     11) cray-netcdf/4.9.0.15
-  2) craype/2.7.33                    12) cray-parallel-netcdf/1.12.3.15
-  3) cray-dsmml/0.3.0                 13) xpmem/0.2.119-1.3_gef379be13330
-  4) libfabric/1.22.0                 14) grads/2.2.1.oga.1
-  5) craype-network-ofi               15) cdo/2.4.2
-  6) cray-mpich/8.1.31                16) GKlib/1.0.0
-  7) cray-libsci/24.11.0              17) METIS/5.1.0
-  8) PrgEnv-intel/8.6.0               18) cray-libpals/1.6.1
-  9) craype-x86-turin                 19) cray-pals/1.6.1
- 10) cray-hdf5/1.14.3.3
-
----- Run Model ----
-
-[1;32m==>[0m Submitting MONAN atmosphere model and waiting for finish before exit... 
-
-[1;32m==>[0m Logs being generated at /p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/dataout/logs... 
-
-[1;32m==>[0m qsub model.bash...
-
-277716.pbs-ha
-
-~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
-Output directory: /p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/dataout/2025120800/Model
-Model output will be copied to: /p/projetos/monan_atm/eduardo.eras/SandBox/PBL_dev/data/experiment/MONAN_YSU/winter_storm
-Start copying model output to experiment data directory...
-Model output copied to experiment data directory.
-~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
-
-
-********************************
-Scenario: inland
-Event date: 2025122600
-Initial condition: 2025122400
-********************************
-
-
-~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
-2025120800
-Removing previous data output...
-Previous data output removed. Back to scripts directory.
-Previous data output cleared. Starting scenario: inland
-~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
-
-
-[1;32m==>[0m Moduling environment for MONAN model...
-
-PBS detected.
-Host detected: ian
-Compiler to be used: intel
-GrADS 2.2.1.oga.1 module loaded
-Type 'grads' to start the Grid Analysis and Display System
-Currently Loaded Modulefiles:
-  1) intel/2025.0                     11) cray-netcdf/4.9.0.15
-  2) craype/2.7.33                    12) cray-parallel-netcdf/1.12.3.15
-  3) cray-dsmml/0.3.0                 13) xpmem/0.2.119-1.3_gef379be13330
-  4) libfabric/1.22.0                 14) grads/2.2.1.oga.1
-  5) craype-network-ofi               15) cdo/2.4.2
-  6) cray-mpich/8.1.31                16) GKlib/1.0.0
-  7) cray-libsci/24.11.0              17) METIS/5.1.0
-  8) PrgEnv-intel/8.6.0               18) cray-libpals/1.6.1
-  9) craype-x86-turin                 19) cray-pals/1.6.1
- 10) cray-hdf5/1.14.3.3
-
----- Pre Processing ----
-
-[1;32m==>[0m Scripts_CD-CT last commit: 
-
-commit d876d0453fe01e13676b10c492bc7ba27b9ff5d7
-[1;32m==>[0m File x1.655362.static.nc already exist in /p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/datain/fixed.
-
-[1;32m==>[0m Running Degrib:
-
-
-[1;32m==>[0m Moduling environment for MONAN model...
-
-PBS detected.
-Host detected: ian
-Compiler to be used: intel
-GrADS 2.2.1.oga.1 module loaded
-Type 'grads' to start the Grid Analysis and Display System
-GrADS 2.2.1.oga.1 module loaded
-Type 'grads' to start the Grid Analysis and Display System
-Currently Loaded Modulefiles:
-  1) intel/2025.0                     11) cray-netcdf/4.9.0.15
-  2) craype/2.7.33                    12) cray-parallel-netcdf/1.12.3.15
-  3) cray-dsmml/0.3.0                 13) xpmem/0.2.119-1.3_gef379be13330
-  4) libfabric/1.22.0                 14) grads/2.2.1.oga.1
-  5) craype-network-ofi               15) cdo/2.4.2
-  6) cray-mpich/8.1.31                16) GKlib/1.0.0
-  7) cray-libsci/24.11.0              17) METIS/5.1.0
-  8) PrgEnv-intel/8.6.0               18) cray-libpals/1.6.1
-  9) craype-x86-turin                 19) cray-pals/1.6.1
- 10) cray-hdf5/1.14.3.3
-
----- Make Degrib ----
-
-[1;32m==>[0m qsub degrib.bash...
-
-277720.pbs-ha
-
-real	0m28.310s
+real	0m14.913s
 user	0m0.233s
-sys	0m1.609s
+sys	0m0.962s
 [1;32m==>[0m Running Init Atmosphere...
 
 
@@ -2422,156 +1984,11 @@ Currently Loaded Modulefiles:
 
 [1;32m==>[0m qsub initatmos.bash...
 
-277721.pbs-ha
+547052.pbs-ha
 
-real	0m40.213s
-user	0m0.266s
-sys	0m1.047s
-
-[1;32m==>[0m Moduling environment for MONAN model...
-
-PBS detected.
-Host detected: ian
-Compiler to be used: intel
-GrADS 2.2.1.oga.1 module loaded
-Type 'grads' to start the Grid Analysis and Display System
-Currently Loaded Modulefiles:
-  1) intel/2025.0                     11) cray-netcdf/4.9.0.15
-  2) craype/2.7.33                    12) cray-parallel-netcdf/1.12.3.15
-  3) cray-dsmml/0.3.0                 13) xpmem/0.2.119-1.3_gef379be13330
-  4) libfabric/1.22.0                 14) grads/2.2.1.oga.1
-  5) craype-network-ofi               15) cdo/2.4.2
-  6) cray-mpich/8.1.31                16) GKlib/1.0.0
-  7) cray-libsci/24.11.0              17) METIS/5.1.0
-  8) PrgEnv-intel/8.6.0               18) cray-libpals/1.6.1
-  9) craype-x86-turin                 19) cray-pals/1.6.1
- 10) cray-hdf5/1.14.3.3
-
----- Run Model ----
-
-[1;32m==>[0m Submitting MONAN atmosphere model and waiting for finish before exit... 
-
-[1;32m==>[0m Logs being generated at /p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/dataout/logs... 
-
-[1;32m==>[0m qsub model.bash...
-
-277722.pbs-ha
-
-~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
-Output directory: /p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/dataout/2025122400/Model
-Model output will be copied to: /p/projetos/monan_atm/eduardo.eras/SandBox/PBL_dev/data/experiment/MONAN_YSU/inland
-Start copying model output to experiment data directory...
-Model output copied to experiment data directory.
-~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
-
-
-********************************
-Scenario: amazon
-Event date: 2025122200
-Initial condition: 2025122000
-********************************
-
-
-~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
-2025122400
-Removing previous data output...
-Previous data output removed. Back to scripts directory.
-Previous data output cleared. Starting scenario: amazon
-~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
-
-
-[1;32m==>[0m Moduling environment for MONAN model...
-
-PBS detected.
-Host detected: ian
-Compiler to be used: intel
-GrADS 2.2.1.oga.1 module loaded
-Type 'grads' to start the Grid Analysis and Display System
-Currently Loaded Modulefiles:
-  1) intel/2025.0                     11) cray-netcdf/4.9.0.15
-  2) craype/2.7.33                    12) cray-parallel-netcdf/1.12.3.15
-  3) cray-dsmml/0.3.0                 13) xpmem/0.2.119-1.3_gef379be13330
-  4) libfabric/1.22.0                 14) grads/2.2.1.oga.1
-  5) craype-network-ofi               15) cdo/2.4.2
-  6) cray-mpich/8.1.31                16) GKlib/1.0.0
-  7) cray-libsci/24.11.0              17) METIS/5.1.0
-  8) PrgEnv-intel/8.6.0               18) cray-libpals/1.6.1
-  9) craype-x86-turin                 19) cray-pals/1.6.1
- 10) cray-hdf5/1.14.3.3
-
----- Pre Processing ----
-
-[1;32m==>[0m Scripts_CD-CT last commit: 
-
-commit d876d0453fe01e13676b10c492bc7ba27b9ff5d7
-[1;32m==>[0m File x1.655362.static.nc already exist in /p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/datain/fixed.
-
-[1;32m==>[0m Running Degrib:
-
-
-[1;32m==>[0m Moduling environment for MONAN model...
-
-PBS detected.
-Host detected: ian
-Compiler to be used: intel
-GrADS 2.2.1.oga.1 module loaded
-Type 'grads' to start the Grid Analysis and Display System
-GrADS 2.2.1.oga.1 module loaded
-Type 'grads' to start the Grid Analysis and Display System
-Currently Loaded Modulefiles:
-  1) intel/2025.0                     11) cray-netcdf/4.9.0.15
-  2) craype/2.7.33                    12) cray-parallel-netcdf/1.12.3.15
-  3) cray-dsmml/0.3.0                 13) xpmem/0.2.119-1.3_gef379be13330
-  4) libfabric/1.22.0                 14) grads/2.2.1.oga.1
-  5) craype-network-ofi               15) cdo/2.4.2
-  6) cray-mpich/8.1.31                16) GKlib/1.0.0
-  7) cray-libsci/24.11.0              17) METIS/5.1.0
-  8) PrgEnv-intel/8.6.0               18) cray-libpals/1.6.1
-  9) craype-x86-turin                 19) cray-pals/1.6.1
- 10) cray-hdf5/1.14.3.3
-
----- Make Degrib ----
-
-[1;32m==>[0m qsub degrib.bash...
-
-277731.pbs-ha
-
-real	0m28.286s
-user	0m0.220s
-sys	0m1.536s
-[1;32m==>[0m Running Init Atmosphere...
-
-
-[1;32m==>[0m Moduling environment for MONAN model...
-
-PBS detected.
-Host detected: ian
-Compiler to be used: intel
-GrADS 2.2.1.oga.1 module loaded
-Type 'grads' to start the Grid Analysis and Display System
-GrADS 2.2.1.oga.1 module loaded
-Type 'grads' to start the Grid Analysis and Display System
-Currently Loaded Modulefiles:
-  1) intel/2025.0                     11) cray-netcdf/4.9.0.15
-  2) craype/2.7.33                    12) cray-parallel-netcdf/1.12.3.15
-  3) cray-dsmml/0.3.0                 13) xpmem/0.2.119-1.3_gef379be13330
-  4) libfabric/1.22.0                 14) grads/2.2.1.oga.1
-  5) craype-network-ofi               15) cdo/2.4.2
-  6) cray-mpich/8.1.31                16) GKlib/1.0.0
-  7) cray-libsci/24.11.0              17) METIS/5.1.0
-  8) PrgEnv-intel/8.6.0               18) cray-libpals/1.6.1
-  9) craype-x86-turin                 19) cray-pals/1.6.1
- 10) cray-hdf5/1.14.3.3
-
----- Make Init Atmosphere ----
-
-[1;32m==>[0m qsub initatmos.bash...
-
-277732.pbs-ha
-
-real	0m39.791s
+real	0m39.321s
 user	0m0.239s
-sys	0m1.089s
+sys	0m0.656s
 
 [1;32m==>[0m Moduling environment for MONAN model...
 
@@ -2600,28 +2017,28 @@ Currently Loaded Modulefiles:
 
 [1;32m==>[0m qsub model.bash...
 
-277733.pbs-ha
+547057.pbs-ha
 
 ~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
-Output directory: /p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/dataout/2025122000/Model
-Model output will be copied to: /p/projetos/monan_atm/eduardo.eras/SandBox/PBL_dev/data/experiment/MONAN_YSU/amazon
+Output directory: /p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/dataout/2015011500/Model
+Model output will be copied to: /p/projetos/monan_atm/eduardo.eras/SandBox/PBL_dev/data/experiment/MONAN_MYNN/GoAmazon_january_17_17
 Start copying model output to experiment data directory...
 Model output copied to experiment data directory.
 ~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
 
 
 ********************************
-Scenario: pampas
-Event date: 2025121500
-Initial condition: 2025121300
+Scenario: GoAmazon_september_16_05
+Event date: 2015091600
+Initial condition: 2015091400
 ********************************
 
 
 ~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
-2025122000
+2015011500
 Removing previous data output...
 Previous data output removed. Back to scripts directory.
-Previous data output cleared. Starting scenario: pampas
+Previous data output cleared. Starting scenario: GoAmazon_september_16_05
 ~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
 
 
@@ -2648,7 +2065,7 @@ Currently Loaded Modulefiles:
 
 [1;32m==>[0m Scripts_CD-CT last commit: 
 
-commit d876d0453fe01e13676b10c492bc7ba27b9ff5d7
+commit 1ba375a081cd84dbca25dc863b27e336da7f80e3
 [1;32m==>[0m File x1.655362.static.nc already exist in /p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/datain/fixed.
 
 [1;32m==>[0m Running Degrib:
@@ -2679,11 +2096,11 @@ Currently Loaded Modulefiles:
 
 [1;32m==>[0m qsub degrib.bash...
 
-277736.pbs-ha
+547100.pbs-ha
 
-real	0m27.558s
-user	0m0.255s
-sys	0m1.350s
+real	0m14.759s
+user	0m0.251s
+sys	0m0.974s
 [1;32m==>[0m Running Init Atmosphere...
 
 
@@ -2712,11 +2129,11 @@ Currently Loaded Modulefiles:
 
 [1;32m==>[0m qsub initatmos.bash...
 
-277737.pbs-ha
+547103.pbs-ha
 
-real	0m39.606s
-user	0m0.238s
-sys	0m1.021s
+real	0m41.372s
+user	0m0.245s
+sys	0m0.650s
 
 [1;32m==>[0m Moduling environment for MONAN model...
 
@@ -2745,28 +2162,28 @@ Currently Loaded Modulefiles:
 
 [1;32m==>[0m qsub model.bash...
 
-277738.pbs-ha
+547107.pbs-ha
 
 ~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
-Output directory: /p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/dataout/2025121300/Model
-Model output will be copied to: /p/projetos/monan_atm/eduardo.eras/SandBox/PBL_dev/data/experiment/MONAN_YSU/pampas
+Output directory: /p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/dataout/2015091400/Model
+Model output will be copied to: /p/projetos/monan_atm/eduardo.eras/SandBox/PBL_dev/data/experiment/MONAN_MYNN/GoAmazon_september_16_05
 Start copying model output to experiment data directory...
 Model output copied to experiment data directory.
 ~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
 
 
 ********************************
-Scenario: mega_city
-Event date: 2025122500
-Initial condition: 2025122300
+Scenario: GoAmazon_september_20_23
+Event date: 2015092000
+Initial condition: 2015091800
 ********************************
 
 
 ~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
-2025121300
+2015091400
 Removing previous data output...
 Previous data output removed. Back to scripts directory.
-Previous data output cleared. Starting scenario: mega_city
+Previous data output cleared. Starting scenario: GoAmazon_september_20_23
 ~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
 
 
@@ -2793,7 +2210,7 @@ Currently Loaded Modulefiles:
 
 [1;32m==>[0m Scripts_CD-CT last commit: 
 
-commit d876d0453fe01e13676b10c492bc7ba27b9ff5d7
+commit 1ba375a081cd84dbca25dc863b27e336da7f80e3
 [1;32m==>[0m File x1.655362.static.nc already exist in /p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/datain/fixed.
 
 [1;32m==>[0m Running Degrib:
@@ -2824,11 +2241,11 @@ Currently Loaded Modulefiles:
 
 [1;32m==>[0m qsub degrib.bash...
 
-277800.pbs-ha
+547156.pbs-ha
 
-real	0m29.093s
-user	0m0.230s
-sys	0m1.358s
+real	0m14.686s
+user	0m0.235s
+sys	0m0.963s
 [1;32m==>[0m Running Init Atmosphere...
 
 
@@ -2857,156 +2274,11 @@ Currently Loaded Modulefiles:
 
 [1;32m==>[0m qsub initatmos.bash...
 
-277801.pbs-ha
+547157.pbs-ha
 
-real	0m48.656s
-user	0m0.254s
-sys	0m1.021s
-
-[1;32m==>[0m Moduling environment for MONAN model...
-
-PBS detected.
-Host detected: ian
-Compiler to be used: intel
-GrADS 2.2.1.oga.1 module loaded
-Type 'grads' to start the Grid Analysis and Display System
-Currently Loaded Modulefiles:
-  1) intel/2025.0                     11) cray-netcdf/4.9.0.15
-  2) craype/2.7.33                    12) cray-parallel-netcdf/1.12.3.15
-  3) cray-dsmml/0.3.0                 13) xpmem/0.2.119-1.3_gef379be13330
-  4) libfabric/1.22.0                 14) grads/2.2.1.oga.1
-  5) craype-network-ofi               15) cdo/2.4.2
-  6) cray-mpich/8.1.31                16) GKlib/1.0.0
-  7) cray-libsci/24.11.0              17) METIS/5.1.0
-  8) PrgEnv-intel/8.6.0               18) cray-libpals/1.6.1
-  9) craype-x86-turin                 19) cray-pals/1.6.1
- 10) cray-hdf5/1.14.3.3
-
----- Run Model ----
-
-[1;32m==>[0m Submitting MONAN atmosphere model and waiting for finish before exit... 
-
-[1;32m==>[0m Logs being generated at /p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/dataout/logs... 
-
-[1;32m==>[0m qsub model.bash...
-
-277804.pbs-ha
-
-~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
-Output directory: /p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/dataout/2025122300/Model
-Model output will be copied to: /p/projetos/monan_atm/eduardo.eras/SandBox/PBL_dev/data/experiment/MONAN_YSU/mega_city
-Start copying model output to experiment data directory...
-Model output copied to experiment data directory.
-~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
-
-
-********************************
-Scenario: flores_da_cunha
-Event date: 2025120800
-Initial condition: 2025120600
-********************************
-
-
-~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
-2025122300
-Removing previous data output...
-Previous data output removed. Back to scripts directory.
-Previous data output cleared. Starting scenario: flores_da_cunha
-~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
-
-
-[1;32m==>[0m Moduling environment for MONAN model...
-
-PBS detected.
-Host detected: ian
-Compiler to be used: intel
-GrADS 2.2.1.oga.1 module loaded
-Type 'grads' to start the Grid Analysis and Display System
-Currently Loaded Modulefiles:
-  1) intel/2025.0                     11) cray-netcdf/4.9.0.15
-  2) craype/2.7.33                    12) cray-parallel-netcdf/1.12.3.15
-  3) cray-dsmml/0.3.0                 13) xpmem/0.2.119-1.3_gef379be13330
-  4) libfabric/1.22.0                 14) grads/2.2.1.oga.1
-  5) craype-network-ofi               15) cdo/2.4.2
-  6) cray-mpich/8.1.31                16) GKlib/1.0.0
-  7) cray-libsci/24.11.0              17) METIS/5.1.0
-  8) PrgEnv-intel/8.6.0               18) cray-libpals/1.6.1
-  9) craype-x86-turin                 19) cray-pals/1.6.1
- 10) cray-hdf5/1.14.3.3
-
----- Pre Processing ----
-
-[1;32m==>[0m Scripts_CD-CT last commit: 
-
-commit d876d0453fe01e13676b10c492bc7ba27b9ff5d7
-[1;32m==>[0m File x1.655362.static.nc already exist in /p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/datain/fixed.
-
-[1;32m==>[0m Running Degrib:
-
-
-[1;32m==>[0m Moduling environment for MONAN model...
-
-PBS detected.
-Host detected: ian
-Compiler to be used: intel
-GrADS 2.2.1.oga.1 module loaded
-Type 'grads' to start the Grid Analysis and Display System
-GrADS 2.2.1.oga.1 module loaded
-Type 'grads' to start the Grid Analysis and Display System
-Currently Loaded Modulefiles:
-  1) intel/2025.0                     11) cray-netcdf/4.9.0.15
-  2) craype/2.7.33                    12) cray-parallel-netcdf/1.12.3.15
-  3) cray-dsmml/0.3.0                 13) xpmem/0.2.119-1.3_gef379be13330
-  4) libfabric/1.22.0                 14) grads/2.2.1.oga.1
-  5) craype-network-ofi               15) cdo/2.4.2
-  6) cray-mpich/8.1.31                16) GKlib/1.0.0
-  7) cray-libsci/24.11.0              17) METIS/5.1.0
-  8) PrgEnv-intel/8.6.0               18) cray-libpals/1.6.1
-  9) craype-x86-turin                 19) cray-pals/1.6.1
- 10) cray-hdf5/1.14.3.3
-
----- Make Degrib ----
-
-[1;32m==>[0m qsub degrib.bash...
-
-277821.pbs-ha
-
-real	0m26.376s
-user	0m0.238s
-sys	0m1.488s
-[1;32m==>[0m Running Init Atmosphere...
-
-
-[1;32m==>[0m Moduling environment for MONAN model...
-
-PBS detected.
-Host detected: ian
-Compiler to be used: intel
-GrADS 2.2.1.oga.1 module loaded
-Type 'grads' to start the Grid Analysis and Display System
-GrADS 2.2.1.oga.1 module loaded
-Type 'grads' to start the Grid Analysis and Display System
-Currently Loaded Modulefiles:
-  1) intel/2025.0                     11) cray-netcdf/4.9.0.15
-  2) craype/2.7.33                    12) cray-parallel-netcdf/1.12.3.15
-  3) cray-dsmml/0.3.0                 13) xpmem/0.2.119-1.3_gef379be13330
-  4) libfabric/1.22.0                 14) grads/2.2.1.oga.1
-  5) craype-network-ofi               15) cdo/2.4.2
-  6) cray-mpich/8.1.31                16) GKlib/1.0.0
-  7) cray-libsci/24.11.0              17) METIS/5.1.0
-  8) PrgEnv-intel/8.6.0               18) cray-libpals/1.6.1
-  9) craype-x86-turin                 19) cray-pals/1.6.1
- 10) cray-hdf5/1.14.3.3
-
----- Make Init Atmosphere ----
-
-[1;32m==>[0m qsub initatmos.bash...
-
-277822.pbs-ha
-
-real	0m40.496s
-user	0m0.239s
-sys	0m1.133s
+real	0m35.470s
+user	0m0.241s
+sys	0m0.689s
 
 [1;32m==>[0m Moduling environment for MONAN model...
 
@@ -3035,161 +2307,16 @@ Currently Loaded Modulefiles:
 
 [1;32m==>[0m qsub model.bash...
 
-277824.pbs-ha
+547159.pbs-ha
 
 ~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
-Output directory: /p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/dataout/2025120600/Model
-Model output will be copied to: /p/projetos/monan_atm/eduardo.eras/SandBox/PBL_dev/data/experiment/MONAN_YSU/flores_da_cunha
+Output directory: /p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/dataout/2015091800/Model
+Model output will be copied to: /p/projetos/monan_atm/eduardo.eras/SandBox/PBL_dev/data/experiment/MONAN_MYNN/GoAmazon_september_20_23
 Start copying model output to experiment data directory...
 Model output copied to experiment data directory.
 ~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
 
-
-********************************
-Scenario: rio_bonito
-Event date: 2025110700
-Initial condition: 2025110500
-********************************
-
-
-~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
-2025120600
-Removing previous data output...
-Previous data output removed. Back to scripts directory.
-Previous data output cleared. Starting scenario: rio_bonito
-~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
-
-
-[1;32m==>[0m Moduling environment for MONAN model...
-
-PBS detected.
-Host detected: ian
-Compiler to be used: intel
-GrADS 2.2.1.oga.1 module loaded
-Type 'grads' to start the Grid Analysis and Display System
-Currently Loaded Modulefiles:
-  1) intel/2025.0                     11) cray-netcdf/4.9.0.15
-  2) craype/2.7.33                    12) cray-parallel-netcdf/1.12.3.15
-  3) cray-dsmml/0.3.0                 13) xpmem/0.2.119-1.3_gef379be13330
-  4) libfabric/1.22.0                 14) grads/2.2.1.oga.1
-  5) craype-network-ofi               15) cdo/2.4.2
-  6) cray-mpich/8.1.31                16) GKlib/1.0.0
-  7) cray-libsci/24.11.0              17) METIS/5.1.0
-  8) PrgEnv-intel/8.6.0               18) cray-libpals/1.6.1
-  9) craype-x86-turin                 19) cray-pals/1.6.1
- 10) cray-hdf5/1.14.3.3
-
----- Pre Processing ----
-
-[1;32m==>[0m Scripts_CD-CT last commit: 
-
-commit d876d0453fe01e13676b10c492bc7ba27b9ff5d7
-[1;32m==>[0m File x1.655362.static.nc already exist in /p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/datain/fixed.
-
-[1;32m==>[0m Running Degrib:
-
-
-[1;32m==>[0m Moduling environment for MONAN model...
-
-PBS detected.
-Host detected: ian
-Compiler to be used: intel
-GrADS 2.2.1.oga.1 module loaded
-Type 'grads' to start the Grid Analysis and Display System
-GrADS 2.2.1.oga.1 module loaded
-Type 'grads' to start the Grid Analysis and Display System
-Currently Loaded Modulefiles:
-  1) intel/2025.0                     11) cray-netcdf/4.9.0.15
-  2) craype/2.7.33                    12) cray-parallel-netcdf/1.12.3.15
-  3) cray-dsmml/0.3.0                 13) xpmem/0.2.119-1.3_gef379be13330
-  4) libfabric/1.22.0                 14) grads/2.2.1.oga.1
-  5) craype-network-ofi               15) cdo/2.4.2
-  6) cray-mpich/8.1.31                16) GKlib/1.0.0
-  7) cray-libsci/24.11.0              17) METIS/5.1.0
-  8) PrgEnv-intel/8.6.0               18) cray-libpals/1.6.1
-  9) craype-x86-turin                 19) cray-pals/1.6.1
- 10) cray-hdf5/1.14.3.3
-
----- Make Degrib ----
-
-[1;32m==>[0m qsub degrib.bash...
-
-277827.pbs-ha
-
-real	0m27.716s
-user	0m0.253s
-sys	0m1.361s
-[1;32m==>[0m Running Init Atmosphere...
-
-
-[1;32m==>[0m Moduling environment for MONAN model...
-
-PBS detected.
-Host detected: ian
-Compiler to be used: intel
-GrADS 2.2.1.oga.1 module loaded
-Type 'grads' to start the Grid Analysis and Display System
-GrADS 2.2.1.oga.1 module loaded
-Type 'grads' to start the Grid Analysis and Display System
-Currently Loaded Modulefiles:
-  1) intel/2025.0                     11) cray-netcdf/4.9.0.15
-  2) craype/2.7.33                    12) cray-parallel-netcdf/1.12.3.15
-  3) cray-dsmml/0.3.0                 13) xpmem/0.2.119-1.3_gef379be13330
-  4) libfabric/1.22.0                 14) grads/2.2.1.oga.1
-  5) craype-network-ofi               15) cdo/2.4.2
-  6) cray-mpich/8.1.31                16) GKlib/1.0.0
-  7) cray-libsci/24.11.0              17) METIS/5.1.0
-  8) PrgEnv-intel/8.6.0               18) cray-libpals/1.6.1
-  9) craype-x86-turin                 19) cray-pals/1.6.1
- 10) cray-hdf5/1.14.3.3
-
----- Make Init Atmosphere ----
-
-[1;32m==>[0m qsub initatmos.bash...
-
-277828.pbs-ha
-
-real	0m40.442s
-user	0m0.223s
-sys	0m1.028s
-
-[1;32m==>[0m Moduling environment for MONAN model...
-
-PBS detected.
-Host detected: ian
-Compiler to be used: intel
-GrADS 2.2.1.oga.1 module loaded
-Type 'grads' to start the Grid Analysis and Display System
-Currently Loaded Modulefiles:
-  1) intel/2025.0                     11) cray-netcdf/4.9.0.15
-  2) craype/2.7.33                    12) cray-parallel-netcdf/1.12.3.15
-  3) cray-dsmml/0.3.0                 13) xpmem/0.2.119-1.3_gef379be13330
-  4) libfabric/1.22.0                 14) grads/2.2.1.oga.1
-  5) craype-network-ofi               15) cdo/2.4.2
-  6) cray-mpich/8.1.31                16) GKlib/1.0.0
-  7) cray-libsci/24.11.0              17) METIS/5.1.0
-  8) PrgEnv-intel/8.6.0               18) cray-libpals/1.6.1
-  9) craype-x86-turin                 19) cray-pals/1.6.1
- 10) cray-hdf5/1.14.3.3
-
----- Run Model ----
-
-[1;32m==>[0m Submitting MONAN atmosphere model and waiting for finish before exit... 
-
-[1;32m==>[0m Logs being generated at /p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/dataout/logs... 
-
-[1;32m==>[0m qsub model.bash...
-
-277829.pbs-ha
-
-~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
-Output directory: /p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/dataout/2025110500/Model
-Model output will be copied to: /p/projetos/monan_atm/eduardo.eras/SandBox/PBL_dev/data/experiment/MONAN_YSU/rio_bonito
-Start copying model output to experiment data directory...
-Model output copied to experiment data directory.
-~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
-
-Total runtime: 03:25:48
+Total runtime: 01:37:34
 
 #########################
 # Simulation completed. #

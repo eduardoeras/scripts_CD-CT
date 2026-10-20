@@ -15,8 +15,8 @@ exec > >(tee MONAN_taylor_experiment_output.txt) 2>&1
 START_TIME=$(date +%s)
 
 #experiment_name="MONAN_Taylor"
-#experiment_name="MONAN_MYNN"
-experiment_name="MONAN_YSU"
+experiment_name="MONAN_MYNN"
+#experiment_name="MONAN_YSU"
 
 # Scenario info
 declare -A outback=(
@@ -89,18 +89,50 @@ declare -A rio_bonito=(
     [day]="07"
 )
 
+declare -A GoAmazon_january_07_11=(
+    [name]="GoAmazon_january_07_11"
+    [year]="2015"
+    [month]="01"
+    [day]="07"
+)
+
+declare -A GoAmazon_january_17_17=(
+    [name]="GoAmazon_january_17_17"
+    [year]="2015"
+    [month]="01"
+    [day]="17"
+)
+
+declare -A GoAmazon_september_16_05=(
+    [name]="GoAmazon_september_16_05"
+    [year]="2015"
+    [month]="09"
+    [day]="16"
+)
+
+declare -A GoAmazon_september_20_23=(
+    [name]="GoAmazon_september_20_23"
+    [year]="2015"
+    [month]="09"
+    [day]="20"
+)
+
 # List of scenario variable names to execute
 scenarios=(
-    outback
-    great_plains
-    oceanic
-    winter_storm
-    inland
-    amazon
-    pampas
-    mega_city
-    flores_da_cunha
-    rio_bonito
+#    outback
+#    great_plains
+#    oceanic
+#    winter_storm
+#    inland
+#    amazon
+#    pampas
+#    mega_city
+#    flores_da_cunha
+#    rio_bonito
+    GoAmazon_january_07_11
+    GoAmazon_january_17_17
+    GoAmazon_september_16_05
+    GoAmazon_september_20_23
 )
 
 #Compile MONAN model
@@ -149,7 +181,7 @@ for scenario_name in "${scenarios[@]}"; do
     echo "Previous data output cleared. Starting scenario: ${scenario_name}"
     echo -e "~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^\n"
 
-    #Run MONAN model with Taylor PBL scheme
+    #Run MONAN model
     ./2.pre_processing.bash GFS 655362 "${init_date}" 96 2>&1 | tee pre_processing_output.txt
     ./3.run_model.bash GFS 655362 "${init_date}" 96 2>&1| tee model_run_output.txt
 

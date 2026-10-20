@@ -22,7 +22,7 @@ Currently Loaded Modulefiles:
 
 [1;32m==>[0m Scripts_CD-CT last commit: 
 
-commit d876d0453fe01e13676b10c492bc7ba27b9ff5d7
+commit 1ba375a081cd84dbca25dc863b27e336da7f80e3
 [1;32m==>[0m File x1.655362.static.nc already exist in /p/projetos/monan_atm/eduardo.eras/SandBox/scripts_CD-CT/datain/fixed.
 
 [1;32m==>[0m Running Degrib:
@@ -53,11 +53,11 @@ Currently Loaded Modulefiles:
 
 [1;32m==>[0m qsub degrib.bash...
 
-294327.pbs-ha
+547156.pbs-ha
 
-real	0m28.397s
-user	0m0.231s
-sys	0m1.528s
+real	0m14.686s
+user	0m0.235s
+sys	0m0.963s
 [1;32m==>[0m Running Init Atmosphere...
 
 
@@ -86,8 +86,8 @@ Currently Loaded Modulefiles:
 
 [1;32m==>[0m qsub initatmos.bash...
 
-294328.pbs-ha
+547157.pbs-ha
 
-real	0m40.118s
-user	0m0.237s
-sys	0m1.019s
+real	0m35.470s
+user	0m0.241s
+sys	0m0.689s

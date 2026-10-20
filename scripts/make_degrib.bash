@@ -1,6 +1,9 @@
 #!/bin/bash 
 umask 022
 
+# Set to 1 to use the GoAmazon initial condition grib2 files instead of the original CI search/download logic. Default 0 keeps original behavior.
+USE_GO_AMAZON=1
+GOAMAZON_DIR=/p/projetos/monan_atm/eduardo.eras/SandBox/PBL_dev/data/experiment/GoAmazon/initial_condition
 
 if [ $# -ne 4 ]
 then
@@ -71,30 +74,43 @@ fi
 #CR: BNDDIR should be setted just for EGEON machine
 #CR: some local variables were mobed into the SLURM section, particularly for egeon
 
-OPERDIREXP=${OPERDIR}/${EXP}
-BNDDIR=${OPERDIREXP}/0p25/brutos/${YYYYMMDDHHi:0:4}/${YYYYMMDDHHi:4:2}/${YYYYMMDDHHi:6:2}/${YYYYMMDDHHi:8:2}
-
-
-# Se nao existir CI no diretorio do IO, 
-# busca no nosso dir /beegfs/monan/CIs (Egeon) , /p/monan/CIs (xd2000) se nao existir tbm, aborta!
-#CR: maybe this if should belong to the SLURM kind of running...
-if [ ! -s ${BNDDIR}/gfs.t${YYYYMMDDHHi:8:2}z.pgrb2.0p25.f000.${YYYYMMDDHHi}.grib2 ]
+if [ "${USE_GO_AMAZON}" = "1" ]
 then
-   if [ ! -s ${GCCCIS}/${EXP}/${YYYYMMDDHHi:0:4}/${YYYYMMDDHHi}/gfs.t${YYYYMMDDHHi:8:2}z.pgrb2.0p25.f000.${YYYYMMDDHHi}.grib2 ]
+   BNDDIR=${GOAMAZON_DIR}
+   GRIBNAME=fnl_${YYYYMMDDHHi:0:8}_${YYYYMMDDHHi:8:2}_00.grib2
+
+   if [ ! -s ${BNDDIR}/${GRIBNAME} ]
    then
       echo -e "${RED}==>${NC}Condicao de contorno inexistente !"
-      echo -e "${RED}==>${NC}Check ${BNDDIR} or." 
-      echo -e "${RED}==>${NC}Check ${GCCCIS}/${EXP}"
-      exit 1            
-   else
-      BNDDIR=${GCCCIS}/${EXP}/${YYYYMMDDHHi:0:4}/${YYYYMMDDHHi}
-   fi    
+      echo -e "${RED}==>${NC}Check ${BNDDIR}"
+      exit 1
+   fi
+else
+   OPERDIREXP=${OPERDIR}/${EXP}
+   BNDDIR=${OPERDIREXP}/0p25/brutos/${YYYYMMDDHHi:0:4}/${YYYYMMDDHHi:4:2}/${YYYYMMDDHHi:6:2}/${YYYYMMDDHHi:8:2}
+   GRIBNAME=gfs.t${YYYYMMDDHHi:8:2}z.pgrb2.0p25.f000.${YYYYMMDDHHi}.grib2
+
+   # Se nao existir CI no diretorio do IO, 
+   # busca no nosso dir /beegfs/monan/CIs (Egeon) , /p/monan/CIs (xd2000) se nao existir tbm, aborta!
+   #CR: maybe this if should belong to the SLURM kind of running...
+   if [ ! -s ${BNDDIR}/${GRIBNAME} ]
+   then
+      if [ ! -s ${GCCCIS}/${EXP}/${YYYYMMDDHHi:0:4}/${YYYYMMDDHHi}/${GRIBNAME} ]
+      then
+         echo -e "${RED}==>${NC}Condicao de contorno inexistente !"
+         echo -e "${RED}==>${NC}Check ${BNDDIR} or." 
+         echo -e "${RED}==>${NC}Check ${GCCCIS}/${EXP}"
+         exit 1            
+      else
+         BNDDIR=${GCCCIS}/${EXP}/${YYYYMMDDHHi:0:4}/${YYYYMMDDHHi}
+      fi    
+   fi
 fi
 
 
-#files_needed=("${DATAIN}/fixed/x1.${RES}.static.nc" "${DATAIN}/fixed/Vtable.${EXP}" "${EXECS}/ungrib.exe" "${DATAIN}/${YYYYMMDDHHi}/gfs.t${YYYYMMDDHHi:8:2}z.pgrb2.0p25.f000.${YYYYMMDDHHi}.grib2")
+#files_needed=("${DATAIN}/fixed/x1.${RES}.static.nc" "${DATAIN}/fixed/Vtable.${EXP}" "${EXECS}/ungrib.exe" "${DATAIN}/${YYYYMMDDHHi}/${GRIBNAME}")
 
-files_needed=("${DATAIN}/fixed/x1.${RES}.static.nc" "${DATAIN}/fixed/Vtable.${EXP}" "${EXECS}/ungrib.exe" "${BNDDIR}/gfs.t${YYYYMMDDHHi:8:2}z.pgrb2.0p25.f000.${YYYYMMDDHHi}.grib2")
+files_needed=("${DATAIN}/fixed/x1.${RES}.static.nc" "${DATAIN}/fixed/Vtable.${EXP}" "${EXECS}/ungrib.exe" "${BNDDIR}/${GRIBNAME}")
 
 for file in "${files_needed[@]}"
 do
@@ -110,8 +126,8 @@ cp -f ${DATAIN}/fixed/x1.${RES}.static.nc ${DIRRUN}
 cp -f ${DATAIN}/fixed/Vtable.${EXP} ${DIRRUN}/Vtable
 cp -f ${EXECS}/ungrib.exe ${DIRRUN}
 cp -f ${SCRIPTS}/namelists/namelist.wps.TEMPLATE ${DIRRUN}/namelist.wps.TEMPLATE
-cp -f ${BNDDIR}/gfs.t${YYYYMMDDHHi:8:2}z.pgrb2.0p25.f000.${YYYYMMDDHHi}.grib2 ${DATAIN}/${YYYYMMDDHHi}
-cp -f ${DATAIN}/${YYYYMMDDHHi}/gfs.t${YYYYMMDDHHi:8:2}z.pgrb2.0p25.f000.${YYYYMMDDHHi}.grib2 ${DIRRUN}
+cp -f ${BNDDIR}/${GRIBNAME} ${DATAIN}/${YYYYMMDDHHi}
+cp -f ${DATAIN}/${YYYYMMDDHHi}/${GRIBNAME} ${DIRRUN}
 cp -f ${SCRIPTS}/setenv.bash ${DIRRUN}
 cp -f ${SCRIPTS}/link_grib.csh ${DIRRUN}
 rm -f ${DIRRUN}/degrib.bash 
@@ -157,7 +173,7 @@ sed -e "s,#LABELI#,${start_date},g;s,#PREFIX#,GFS,g" \
 	${DIRRUN}/namelist.wps.TEMPLATE > ${DIRRUN}/namelist.wps
 
 echo ""
-./link_grib.csh ${DATAIN}/${YYYYMMDDHHi}/gfs.t${YYYYMMDDHHi:8:2}z.pgrb2.0p25.f000.${YYYYMMDDHHi}.grib2
+./link_grib.csh ${DATAIN}/${YYYYMMDDHHi}/${GRIBNAME}
 
 chmod 755 *
 echo ""
