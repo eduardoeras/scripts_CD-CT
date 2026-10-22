@@ -2,7 +2,7 @@
 umask 022
 
 # Set to 1 to use the GoAmazon initial condition grib2 files instead of the original CI search/download logic. Default 0 keeps original behavior.
-USE_GO_AMAZON=1
+USE_GO_AMAZON=0
 GOAMAZON_DIR=/p/projetos/monan_atm/eduardo.eras/SandBox/PBL_dev/data/experiment/GoAmazon/initial_condition
 
 if [ $# -ne 4 ]
