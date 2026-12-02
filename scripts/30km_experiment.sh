@@ -1,6 +1,6 @@
 #!/bin/bash
 
-exec > >(tee MONAN_30km_experiment_ysu_output.txt) 2>&1
+exec > >(tee MONAN_30km_experiment_taylor_fix_missing_output.txt) 2>&1
 
 ################################################################################
 # Script: 30km_experiment.sh
@@ -16,24 +16,24 @@ print_status() {
 }
 
 #Erase previous data output
-if cd ../dataout/; then
-    ls
-    echo "Removing previous data output..."
-    rm -rf *
-    ls
-    echo "Previous data output removed. Back to scripts directory."
-    cd ../scripts/
-else
-    echo "ERROR: dataout directory not found. Aborting to prevent accidental deletion." >&2
-    exit 1
-fi
+#if cd ../dataout/; then
+#    ls
+#    echo "Removing previous data output..."
+#    rm -rf *
+#    ls
+#    echo "Previous data output removed. Back to scripts directory."
+#    cd ../scripts/
+#else
+#    echo "ERROR: dataout directory not found. Aborting to prevent accidental deletion." >&2
+#    exit 1
+#fi
 
-sleep 4
+#sleep 4
 
 #Compile MONAN model
-cd ../sources/MONAN-Model_1.4.3-rc/
-./make-all.sh | tee MONAN_Compilation_output.txt
-cd ../../scripts/
+#cd ../sources/MONAN-Model_1.4.3-rc/
+#./make-all.sh | tee MONAN_Compilation_output.txt
+#cd ../../scripts/
 
 ##################################################################################
 #                        Date range for the simulations                          #
@@ -69,12 +69,12 @@ for (( ts = start_ts; ts <= end_ts; ts += 86400 )); do
     model="3.run_model.bash GFS 655362 $simulation_date $simulation_span"
     post="4.run_post.bash GFS 655362 $simulation_date $simulation_span"
     #Running the simulation steps
-    print_status "Running pre-processing..."
-    sleep 2
-    ./${pre}
-    print_status "Running model..."
-    sleep 2
-    ./${model}
+    #print_status "Running pre-processing..."
+    #sleep 2
+    #./${pre}
+    #print_status "Running model..."
+    #sleep 2
+    #./${model}
     print_status "Running post-processing..."
     sleep 2
     ./${post}
